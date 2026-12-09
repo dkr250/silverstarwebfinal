@@ -71,61 +71,37 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({ onNavigate }) =>
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8 space-y-5">
         {/* Top Portal Bar inside Website Shell */}
         <div className="bg-white rounded-lg border border-[#DCE0E7] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <div className="shrink-0">
-              <SilverstarLogo
-                logoUrl={publicSite.company.logoUrl}
-                companyName={publicSite.company.name}
-                size="admin"
-              />
-            </div>
-            <div className="hidden sm:block h-10 w-px bg-[#DCE0E7]" aria-hidden="true" />
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 text-xs font-medium text-[#5E6775]">
-                <Lock className="w-3.5 h-3.5 text-[#5E6775]" />
-                {showDirectLogin ? 'Website Administrator Access' : 'SPMS Administrator Portal'}
-              </div>
-              <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#13161C] tracking-tight">
-                {showDirectLogin ? 'Web Admin Sign-In' : 'Silverstar SPMS Sign-In'}
-              </h1>
-              <p className="text-xs sm:text-sm text-[#4A5260]">
-                {showDirectLogin ? (
-                  <>
-                    Sign in directly with Supabase Auth as{' '}
-                    <span className="font-mono text-xs">{AUTHORIZED_ADMIN_EMAIL}</span> or a{' '}
-                    <span className="font-mono text-xs">web_admin</span> account to open the
-                    Administrator Dashboard.
-                  </>
-                ) : (
-                  <>
-                    Sign in via SPMS as{' '}
-                    <span className="font-mono text-xs">{AUTHORIZED_ADMIN_EMAIL}</span> or a{' '}
-                    <span className="font-mono text-xs">web_admin</span> account to manage and
-                    publish website updates.
-                  </>
-                )}
-              </p>
-            </div>
+          <div className="shrink-0">
+            <SilverstarLogo
+              logoUrl={publicSite.company.logoUrl}
+              companyName={publicSite.company.name}
+              size="admin"
+            />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => onNavigate('/')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded border border-[#C8CFD9] bg-[#F5F6F8] text-xs font-semibold text-[#13161C] hover:bg-white hover:border-[#8E97A6] transition-colors whitespace-nowrap"
-            >
-              <ArrowLeft className="w-3.5 h-3.5 text-[#5E6775]" />
-              Back to Home
-            </button>
-            <a
-              href={spmsPortalLoginUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded charcoal-metallic-btn text-xs font-semibold whitespace-nowrap"
-            >
-              <span>Open SPMS Directly</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#C8CFD9]" />
-            </a>
+          <div className="flex flex-col items-start gap-3 shrink-0">
+            <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#13161C] tracking-tight">
+              {showDirectLogin ? 'Web Admin Sign-In' : 'Silverstar SPMS Sign-In'}
+            </h1>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => onNavigate('/')}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded border border-[#C8CFD9] bg-[#F5F6F8] text-xs font-semibold text-[#13161C] hover:bg-white hover:border-[#8E97A6] transition-colors whitespace-nowrap"
+              >
+                <ArrowLeft className="w-3.5 h-3.5 text-[#5E6775]" />
+                Back to Home
+              </button>
+              <a
+                href={spmsPortalLoginUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded charcoal-metallic-btn text-xs font-semibold whitespace-nowrap"
+              >
+                <span>Open SPMS Directly</span>
+                <ExternalLink className="w-3.5 h-3.5 text-[#C8CFD9]" />
+              </a>
+            </div>
           </div>
         </div>
 
